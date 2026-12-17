@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doppler-denoising-rework"
+version = "0.1.0"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = [
+    "numpy",
+    "scipy",
+    "h5py",
+    "opencv-python-headless",
+    "matplotlib",
+    # Explicit wheels make a plain editable install select CUDA on Windows x64.
+    "torch @ https://download-r2.pytorch.org/whl/cu132/torch-2.14.1%2Bcu132-cp310-cp310-win_amd64.whl#sha256=11e269387c7a2b0414c0debfc550b29a67a9745495aba8ef21e02b9483813228 ; platform_system == 'Windows' and platform_machine == 'AMD64' and implementation_name == 'cpython' and python_version == '3.10'",
+    "torch @ https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp311-cp311-win_amd64.whl#sha256=6a8508e286b91dfd4cd47a1063f62d8d303e7178426ffbff79f074ca822fd926 ; platform_system == 'Windows' and platform_machine == 'AMD64' and implementation_name == 'cpython' and python_version == '3.11'",
+    "torch @ https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp312-cp312-win_amd64.whl#sha256=14424b1514fc10a8a2352710234869c9af86a9223b582c3767b7512ec038f979 ; platform_system == 'Windows' and platform_machine == 'AMD64' and implementation_name == 'cpython' and python_version == '3.12'",
+    "torch @ https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp313-cp313-win_amd64.whl#sha256=7b54774dedca2a1147f1ae47451d9a8a7e88b80665fc505bf6a4f1f427d21e97 ; platform_system == 'Windows' and platform_machine == 'AMD64' and implementation_name == 'cpython' and python_version == '3.13'",
+    "torch @ https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp314-cp314-win_amd64.whl#sha256=f070bea62298fa4964c365b0d8788754a2f50610ea5885f7a3d1d103bb8de64b ; platform_system == 'Windows' and platform_machine == 'AMD64' and implementation_name == 'cpython' and python_version == '3.14'",
+    "torch @ https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp315-cp315-win_amd64.whl#sha256=b2742d796bff9fd69e3153955852af56d1c6b0ff75d24a47f710ac1dbc4a5b47 ; platform_system == 'Windows' and platform_machine == 'AMD64' and implementation_name == 'cpython' and python_version == '3.15'",
+    "torch; platform_system != 'Windows' or platform_machine != 'AMD64' or implementation_name != 'cpython' or python_version >= '3.16'",
+]
+
+[project.optional-dependencies]
+stbn = ["einops==0.8.0", "imageio", "scikit-image", "tqdm"]
+test = ["pytest"]
+
+[project.scripts]
+ldh_denoising = "ldh.cli:main"
+
+[tool.setuptools.package-data]
+"ldh.reporting" = ["article_layouts.json", "article_method.pdf"]
+"ldh.methods" = ["*.txt"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
